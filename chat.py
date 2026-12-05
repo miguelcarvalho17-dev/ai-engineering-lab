@@ -1,21 +1,23 @@
-import ollama
+from ollama import chat
 
-MODEL = "qwen3:0.6b"                 # runs locally via the Ollama server
-history = [                             # ← the ONLY memory there is
-    {"role": "system", "content": "You are a concise assistant. Answer in 1-3 sentences."},
-]
+MODEL = "qwen3:0.6b"
+SYSTEM = "You are a concise assistant. Answer in 1-3 sentences."
+
+
+def complete(system: str, history: list[dict], max_tokens: int = 1000) -> str:
+    """Send the conversation to the model. Return the reply text."""
+    messages = [{"role": "system", "content": system}] + history
+    response = chat(model=MODEL, messages=messages, think=False,
+                    options={"num_predict": max_tokens})
+    print(f"   [{response.prompt_eval_count} in / {response.eval_count} out"
+          f" · {response.done_reason}]")
+    return response.message.content
+
+
+history = []
 
 while True:
     history.append({"role": "user", "content": input("you> ")})
-
-    response = ollama.chat(
-        model=MODEL,
-        messages=history,               # resend everything, every turn
-        think=False,                    # skip qwen3's reasoning step: faster, shorter
-    )
-
-    reply = response.message.content
+    reply = complete(SYSTEM, history)
     history.append({"role": "assistant", "content": reply})
-
     print("bot>", reply)
-    print(f"   [{response.prompt_eval_count} in / {response.eval_count} out · {response.done_reason}]")

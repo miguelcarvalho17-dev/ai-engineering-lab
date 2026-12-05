@@ -45,3 +45,32 @@ The lesson builds the bot on the Anthropic Messages API (`anthropic` SDK, `ANTHR
 | `response.content` (list of blocks) | `response.message.content` (string) |
 | `usage.input_tokens` / `usage.output_tokens` | `prompt_eval_count` / `eval_count` |
 | `stop_reason` (`end_turn`, `max_tokens`) | `done_reason` (`stop`, `length`) |
+
+## Lesson 2 · Same idea, different provider: run it free on your Mac
+
+**Goal:** the Lesson 1 chatbot running entirely on the Mac (no API key, no bill), plus a `complete()` function reused in every later lesson.
+
+**Key idea:** the concepts are provider-independent; only the field names change. Keep all provider-specific code behind **one function** so the rest of the app never knows which model it talks to. Switching models (cost, quality, new release, outage) then becomes a one-function change.
+
+### Functional requirements
+
+| # | Requirement | Status | Notes |
+|---|-------------|--------|-------|
+| L2-R1 | Install Ollama and run the local server | ✅ | Homebrew install at `/opt/homebrew/bin/ollama` |
+| L2-R2 | Pull a small local model and try it in the terminal (`ollama run`) | ✅ | Uses `qwen3:0.6b` (522 MB) instead of the lesson's `llama3.2:3b` (2.0 GB) — see deviation below |
+| L2-R3 | Install the Python client (`pip install ollama`) | ✅ | `ollama` 0.6.5 in `.venv` |
+| L2-R4 | Port the Lesson 1 chatbot to Ollama, written from memory | ✅ | Done early in `chat.py` during Lesson 1 |
+| L2-R5 | Cap reply length with `options={"num_predict": N}` | ✅ | Set inside `complete()` from its `max_tokens` argument (default 1000) |
+| L2-R6 | Refactor behind `complete(system, history, max_tokens=1000) -> str`; the chat loop only appends to `history` and calls `complete()` | ✅ | All Ollama-specific code (model, system message, `think=False`, `num_predict`, usage print) lives in `complete()`; `history` holds only user/assistant turns |
+
+### Hands-on experiments
+
+| # | Experiment | Status |
+|---|------------|--------|
+| L2-E1 | Chat 5 turns and watch `prompt_eval_count` grow | ✅ 42 → 66 → 120 → 143 → 180 input tokens; turn 5 still knew the name |
+| L2-E2 | Tell it your name, then send only `[history[0], history[-1]]` and ask for your name | ✅ Sent system + last message (40 in): replied "My name is [insert name]" — forgot it |
+| L2-E3 | Set `num_predict` to 20, ask for a long answer, check `done_reason` (expect `length`) | ✅ Stopped at exactly 20 out · `length` |
+
+### Deviation from the lesson
+
+The lesson uses `llama3.2:3b`. MiniChat uses `qwen3:0.6b`: smaller and faster on an 8 GB M1, but less capable, and it needs `think=False` to skip its reasoning step. The `complete()` seam (L2-R6) is what makes swapping to `llama3.2:3b` — or later Claude or Gemini — a one-line change.

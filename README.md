@@ -13,4 +13,4 @@ pip install ollama
 python chat.py
 ```
 
-See [REQUIREMENTS.md](REQUIREMENTS.md) for what each lesson requires and what has been done so far.
+See [REQUIREMENTS.md](REQUIREMENTS.md) for what each lesson (1–2) requires and what has been done so far.
