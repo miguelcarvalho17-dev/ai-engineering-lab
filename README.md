@@ -12,3 +12,5 @@ python -m venv .venv && source .venv/bin/activate
 pip install ollama
 python chat.py
 ```
+
+See [REQUIREMENTS.md](REQUIREMENTS.md) for what each lesson requires and what has been done so far.
