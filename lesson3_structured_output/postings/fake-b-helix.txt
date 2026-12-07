@@ -1,0 +1,26 @@
+Platform Engineering · Braga · On-site
+Platform Engineer - Azure & Kubernetes [Senior/Lead]
+Apply for this job
+🏛 Helix Cloud Partners
+We help banks and insurers move to the cloud safely. Offices in Braga and Rotterdam, one client at a time, with care and a strong sense of ownership.
+
+⚜️ About You
+You are an engineer who enjoys building and running platforms, and you take ownership of reliability.
+This role is a great fit if you have:
+
+* 6+ years of hands-on experience with Azure, including networking and identity (Entra ID).
+* Production experience with Kubernetes (AKS) and Helm.
+* Infrastructure as code with Terraform or Bicep.
+* CI/CD with GitHub Actions or Azure DevOps.
+* Experience mentoring other engineers; you may lead a team of 4–5 people.
+* Fluent English.
+
+Bonus points if you have: AZ-305 or CKA certifications, Prometheus and Grafana, Go.
+
+⚜️ What You'll Be Doing
+You'll own our landing zones and cluster platform for banking clients. You'll be in the Braga office five days a week, as client security rules do not allow remote access to these environments.
+
+⚜️ What You'll Experience
+
+* A competitive package that reflects your experience, discussed in the interview.
+* Extra vacation days, a €1,200 learning budget and an annual retreat.

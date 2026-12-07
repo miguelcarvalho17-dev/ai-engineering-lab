@@ -1,0 +1,25 @@
+Data · Lisbon · Remote
+Junior Data Engineer
+Apply for this job
+🏛 Nimbus Analytics
+We're a small team of data nerds who believe good pipelines make good decisions. With people in Lisbon, Berlin and Tallinn, we build analytics products for retailers across Europe.
+
+⚜️ About You
+You are at the start of your career and love turning messy data into something people can trust. You are curious, careful and happy to learn from reviews.
+This role is a great fit if you have:
+
+* 1 year of experience (internships count) with Python and SQL.
+* Some experience with dbt and Apache Airflow.
+* Familiarity with Snowflake or a similar cloud warehouse.
+* Good written English.
+
+Bonus points if you have: the SnowPro Core certification, experience with Docker or Terraform.
+
+⚜️ What You'll Be Doing
+You'll join the platform squad and help maintain our ELT pipelines, write dbt models and fix failing Airflow DAGs, with a mentor guiding you.
+
+⚜️ What You'll Experience
+
+* Fully remote: work from anywhere in Portugal, no office required.
+* Salary: €28,000 – €34,000 gross per year, 14 payments.
+* A €500 yearly learning budget and health insurance.

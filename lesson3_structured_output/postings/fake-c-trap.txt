@@ -1,0 +1,16 @@
+Engineering · Coimbra
+Software Engineer
+Apply for this job
+🏛 Orbit Labs
+We build small tools for scientists. We're a friendly team that loves clean code, coffee and long lunches.
+
+⚜️ About You
+You write readable code, enjoy pair programming and like explaining your decisions. You've worked with TypeScript and React, and you know your way around PostgreSQL. Experience with Rust is a plus. You communicate well in English and Portuguese.
+
+⚜️ What You'll Be Doing
+You'll build features for our lab-notebook app together with two designers and a product manager, and help us improve our test suite.
+
+⚜️ What You'll Experience
+
+* A yearly learning budget of €800, a new laptop every three years, and 25 days of holiday.
+* A team retreat every spring in the Douro valley.
